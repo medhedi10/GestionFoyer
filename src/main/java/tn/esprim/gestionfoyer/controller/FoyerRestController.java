@@ -1,6 +1,7 @@
 
 package tn.esprim.gestionfoyer.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.gestionfoyer.entities.Foyer;
@@ -38,5 +39,11 @@ public class FoyerRestController {
     @PutMapping("/modify-foyer")
     public Foyer modifyFoyer(@RequestBody Foyer foyer) {
         return foyerService.modifyFoyer(foyer);
+    }
+    @Operation(summary = "Ajouter un foyer avec ses blocs et l'affecter à une université")
+    @PostMapping("/ajouterFoyerEtAffecter/{idUniversite}")
+    public Foyer ajouterFoyerEtAffecterAUniversite(@RequestBody Foyer foyer,
+                                                   @PathVariable("idUniversite") long idUniversite) {
+        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer, idUniversite);
     }
 }

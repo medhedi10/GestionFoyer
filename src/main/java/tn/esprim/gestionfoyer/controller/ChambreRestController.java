@@ -1,9 +1,11 @@
 package tn.esprim.gestionfoyer.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.gestionfoyer.entities.Chambre;
+import tn.esprim.gestionfoyer.entities.TypeChambre;
 import tn.esprim.gestionfoyer.service.IChambreService;
 
 import java.util.List;
@@ -42,4 +44,23 @@ public class ChambreRestController {
         Chambre chambre = chambreService.modifyChambre(c);
         return chambre;
     }
+    @Operation(summary = "Chambres d'une université par son nom")
+    @GetMapping("/parUniversite/{nomUniversite}")
+    public List<Chambre> getChambresParNomUniversite(@PathVariable String nomUniversite) {
+        return chambreService.getChambresParNomUniversite(nomUniversite);
+    }
+
+    @GetMapping("/parBlocEtType/{idBloc}/{typeC}")
+    public List<Chambre> getChambresParBlocEtType(
+            @PathVariable Long idBloc,
+            @PathVariable TypeChambre typeC) {
+        return chambreService.getChambresParBlocEtType(idBloc, typeC);
+    }
+    /*@GetMapping("/parBlocEtType/{idBloc}/{typeC}")
+    public List<Chambre> findByBlocIdBlocAndTypeC(
+            @PathVariable Long idBloc,
+            @PathVariable TypeChambre typeC) {
+        return chambreService.findByBlocIdBlocAndTypeC(idBloc, typeC);
+    }*/
+
 }
